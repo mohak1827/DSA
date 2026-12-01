@@ -26,6 +26,7 @@ class Solution {
         }
 
         grid[i][j] = '0';
+        
         dfs(i-1,j,grid);
         dfs(i+1,j,grid);
         dfs(i,j-1,grid);
