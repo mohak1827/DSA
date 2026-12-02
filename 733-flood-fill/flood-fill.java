@@ -2,6 +2,10 @@ class Solution {
     int r,c;
     public int[][] floodFill(int[][] image, int sr, int sc, int color) {
         int op = image[sr][sc];
+        if(op == color)
+        {
+            return image;
+        }
         r = image.length;
         c = image[0].length;
         dfs(sr,sc,op,image,color);
