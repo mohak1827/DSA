@@ -13,7 +13,7 @@ class Solution {
     }
     public void dfs(int i, int j, int op, int[][] image, int color)
     {
-        if(i < 0 || i >= r || j < 0 || j >= c || image[i][j] != op || image[i][j] == color)
+        if(i < 0 || i >= r || j < 0 || j >= c || image[i][j] != op)
         {
             return;
         }
