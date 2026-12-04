@@ -7,10 +7,13 @@ class Solution {
         {
             if(intervals[i][0] >= li)
             {
-                cnt++;
                 li = intervals[i][1];
             }
+            else
+            {
+                cnt++;
+            }
         }
-        return intervals.length-cnt;
+        return cnt;
     }
 }
