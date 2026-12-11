@@ -1,27 +1,43 @@
 class Solution {
     public int findCircleNum(int[][] isConnected) {
         int v = isConnected.length;
-        boolean[] visited = new boolean[v];
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        for(int i = 0; i < v; i++)
+        {
+            adj.add(new ArrayList<>());
+        }
+        for(int i = 0; i < v; i++)
+        {
+            for(int j = 0; j < v; j++)
+            {
+                if(isConnected[i][j] == 1 && i != j)
+                {
+                    adj.get(i).add(j);
+                    adj.get(j).add(i);
+                }
+            }
+        }
         int cnt = 0;
+        boolean[] visited = new boolean[v];
         for(int i = 0; i < v; i++)
         {
             if(!visited[i])
             {
-                dfs(i, isConnected, visited);
+                dfs(i,adj,visited);
                 cnt++;
             }
         }
         return cnt;
     }
-    public void dfs(int node, int[][] isConnected, boolean[] visited)
+    public void dfs(int node, ArrayList<ArrayList<Integer>> adj, boolean[] visited)
     {
         visited[node] = true;
-        for(int neigh = 0; neigh < isConnected.length; neigh++)
+        for(int neigh : adj.get(node))
         {
-            if(isConnected[node][neigh] == 1 && !visited[neigh])
+            if(!visited[neigh])
             {
                 visited[neigh] = true;
-                dfs(neigh, isConnected, visited);
+                dfs(neigh,adj,visited);
             }
         }
     }
