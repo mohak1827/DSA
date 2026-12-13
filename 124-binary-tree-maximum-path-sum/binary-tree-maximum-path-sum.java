@@ -2,7 +2,7 @@ class Solution {
     int max = Integer.MIN_VALUE;
 
     public int maxPathSum(TreeNode root) {
-        max = Integer.MIN_VALUE;
+        // max = Integer.MIN_VALUE;
 
         if(root == null) return 0;
 
