@@ -16,12 +16,7 @@
 class Solution {
     int max = 0;
     public int diameterOfBinaryTree(TreeNode root) {
-        if(root == null) return 0;
-        int lft = hgt(root.left);
-        int rgt = hgt(root.right);
-        max = Math.max(max, lft+rgt);
-        int lh = diameterOfBinaryTree(root.left);
-        int rh = diameterOfBinaryTree(root.right);
+        hgt(root);
         return max;
     }
     public int hgt(TreeNode root)
@@ -29,6 +24,7 @@ class Solution {
         if(root == null) return 0;
         int lh = hgt(root.left);
         int rh = hgt(root.right);
+        max = Math.max(max, lh+rh);
         return 1 + Math.max(lh,rh);
     }
 }
