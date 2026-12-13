@@ -29,9 +29,6 @@ class Solution {
         int rh = height(root.right);
         if(lh == -1 || rh == -1) return false;
         if(Math.abs(lh-rh) > 1) return false;
-        // boolean rgt = isBalanced(root.left);
-        // boolean lft = isBalanced(root.right);
-        // if(!rgt || !lft) return false;
         return true;
     }
 }
