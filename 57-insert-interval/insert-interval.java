@@ -3,7 +3,6 @@ class Solution {
         ArrayList<int[]> list = new ArrayList<>();
         int i = 0;
         int n = intervals.length;
-        int idx = 0;
         while(i < n && intervals[i][1] < newInterval[0])
         {
             list.add(intervals[i]);
