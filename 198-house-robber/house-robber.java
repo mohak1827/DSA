@@ -9,7 +9,7 @@ class Solution {
             {
                 l = nums[i] + dp[i-2];
             }else l = nums[i];
-            int r = 0 + dp[i-1];
+            int r = dp[i-1];
             dp[i] = Math.max(l,r);
         }
         return dp[nums.length-1];
