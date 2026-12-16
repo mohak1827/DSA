@@ -3,7 +3,6 @@ class Solution {
         int l = 0;
         int r = 0;
         int n = s.length();
-        // StringBuilder sb = new StringBuilder();
         String ans = "";
         while(r < n)
         {
@@ -21,7 +20,21 @@ class Solution {
             }
             r++;
         }
-        ans = s.substring(l,r) + " " + ans;
-        return ans.trim();
+        if(l == n)
+        {
+            ans = ans;
+        }
+        else
+        {
+            if(l == 0)
+            {
+                ans = s.substring(l,r);
+            }
+            else
+            {
+                ans = s.substring(l,r) + " " + ans;
+            }
+        }
+        return ans;
     }
 }
