@@ -20,20 +20,17 @@ class Solution {
             }
             r++;
         }
-        if(l == n)
+        if(l == 0)
+        {
+            ans = s.substring(l,r);
+        }
+        else if(l == n)
         {
             ans = ans;
         }
         else
         {
-            if(l == 0)
-            {
-                ans = s.substring(l,r);
-            }
-            else
-            {
-                ans = s.substring(l,r) + " " + ans;
-            }
+            ans = s.substring(l,r) + " " + ans;
         }
         return ans;
     }
