@@ -1,15 +1,27 @@
 class Solution {
     public String reverseWords(String s) {
-        StringBuilder sb = new StringBuilder();
-        String[] arr = s.split("\\s+");
-        for(int i = arr.length-1; i >= 0; i--)
+        int l = 0;
+        int r = 0;
+        int n = s.length();
+        // StringBuilder sb = new StringBuilder();
+        String ans = "";
+        while(r < n)
         {
-            String str = arr[i];
-            if(!str.equals(""))
+            if(s.charAt(l) == ' ')
             {
-                sb.append(str + " ");
+                l++;
+                r++;
+                continue;
             }
+            char ch = s.charAt(r);
+            if(ch == ' ' && s.charAt(l) != ' ')
+            {
+                ans = ans.equals("") ? s.substring(l,r): s.substring(l,r) + " " + ans;
+                l = r+1;
+            }
+            r++;
         }
-        return sb.toString().trim();
+        ans = s.substring(l,r) + " " + ans;
+        return ans.trim();
     }
 }
