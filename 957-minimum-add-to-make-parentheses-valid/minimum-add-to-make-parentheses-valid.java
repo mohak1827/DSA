@@ -1,8 +1,9 @@
 class Solution {
     public int minAddToMakeValid(String s) {
+        int cnt = 0;
         Stack<Character> st = new Stack<>();
-        int count = 0;
-        for(int i = 0; i < s.length(); i++)
+        int n = s.length();
+        for(int i = 0; i < n; i++)
         {
             char ch = s.charAt(i);
             if(ch == '(')
@@ -13,7 +14,7 @@ class Solution {
             {
                 if(st.empty())
                 {
-                    count++;
+                    cnt++;
                 }
                 else
                 {
@@ -21,6 +22,6 @@ class Solution {
                 }
             }
         }
-        return st.size()+count;
+        return cnt+st.size();
     }
 }
