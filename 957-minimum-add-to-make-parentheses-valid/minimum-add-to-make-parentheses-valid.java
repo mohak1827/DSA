@@ -22,6 +22,11 @@ class Solution {
                 }
             }
         }
-        return cnt+st.size();
+        while(!st.empty())
+        {
+            cnt++;
+            st.pop();
+        }
+        return cnt;
     }
 }
