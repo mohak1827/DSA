@@ -23,7 +23,6 @@ class Solution {
                 i--;
             }
             res = sb.toString();
-            System.out.println(res);
             sb = new StringBuilder();
         }
         return res;
