@@ -6,7 +6,8 @@ class Solution {
         }
         String say = countAndSay(n-1);
         String res = "";
-        for(int i = 0; i  < say.length(); i++)
+        int i = 0;
+        while(i < say.length())
         {
             char ch = say.charAt(i);
             int cnt = 0;
@@ -16,7 +17,6 @@ class Solution {
                 i++;
             }
             res = res + cnt + ch;
-            i--;
         }
         return res;
     }
