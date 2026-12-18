@@ -1,29 +1,22 @@
 class Solution {
     public String countAndSay(int n) {
-        String res = "1";
         if(n == 1)
         {
-            return res;
+            return "1";
         }
-        StringBuilder sb = new StringBuilder();
-        for(int k = 1; k < n; k++)
+        String say = countAndSay(n-1);
+        String res = "";
+        for(int i = 0; i  < say.length(); i++)
         {
-            int len = res.length();
-            for(int i = 0; i < len; i++)
+            char ch = say.charAt(i);
+            int cnt = 0;
+            while(i < say.length() && say.charAt(i) == ch)
             {
-                char ch = res.charAt(i);
-                int cnt = 0;
-                while(i < len && res.charAt(i) == ch)
-                {
-                    cnt++;
-                    i++;
-                }
-                sb.append(String.valueOf(cnt));
-                sb.append(String.valueOf(ch));
-                i--;
+                cnt++;
+                i++;
             }
-            res = sb.toString();
-            sb = new StringBuilder();
+            res = res + cnt + ch;
+            i--;
         }
         return res;
     }
