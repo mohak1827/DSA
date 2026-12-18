@@ -1,32 +1,27 @@
 class Solution {
     public int minAddToMakeValid(String s) {
-        int cnt = 0;
-        Stack<Character> st = new Stack<>();
+        int open = 0;
+        int close = 0;
         int n = s.length();
         for(int i = 0; i < n; i++)
         {
             char ch = s.charAt(i);
             if(ch == '(')
             {
-                st.push(ch);
+                open++;
             }
             else
             {
-                if(st.empty())
+                if(open == 0)
                 {
-                    cnt++;
+                    close++;
                 }
                 else
                 {
-                    st.pop();
+                    open--;
                 }
             }
         }
-        while(!st.empty())
-        {
-            cnt++;
-            st.pop();
-        }
-        return cnt;
+        return open+close;
     }
 }
