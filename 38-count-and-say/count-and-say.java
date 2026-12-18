@@ -5,7 +5,7 @@ class Solution {
             return "1";
         }
         String say = countAndSay(n-1);
-        String res = "";
+        StringBuilder res = new StringBuilder();
         int i = 0;
         while(i < say.length())
         {
@@ -16,8 +16,9 @@ class Solution {
                 cnt++;
                 i++;
             }
-            res = res + cnt + ch;
+            res.append(cnt);
+            res.append(ch);
         }
-        return res;
+        return res.toString();
     }
 }
